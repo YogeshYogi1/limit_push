@@ -87,7 +87,10 @@ class _StreetBikeExperimentState extends State<StreetBikeExperiment>
         _stage(renderer),
         if (renderer != null)
           Align(
-            alignment: Alignment.bottomCenter,
+            // Beside the bike if there is room.
+            alignment: MediaQuery.sizeOf(context).width > 1000
+                ? Alignment.bottomRight
+                : Alignment.bottomCenter,
             child: SafeArea(
               minimum: const EdgeInsets.all(16),
               child: ListenableBuilder(

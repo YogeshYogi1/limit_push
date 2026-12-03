@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'experiments/bike_bot.dart';
 import 'experiments/dragon.dart';
 import 'experiments/eternal_dragon.dart';
+import 'experiments/highway/highway.dart';
 import 'experiments/particles.dart';
+import 'experiments/race/street_race.dart';
 import 'experiments/street_bike/street_bike.dart';
 
 class Experiment {
@@ -51,5 +53,17 @@ final List<Experiment> experiments = [
     description: 'A detailed 3D bike that transforms into a robot',
     icon: Icons.sports_motorsports,
     builder: (_) => const StreetBikeExperiment(),
+  ),
+  Experiment(
+    title: 'Highway rush',
+    description: 'A game: weave the bike through traffic, transform and smash',
+    icon: Icons.sports_esports,
+    builder: (_) => const HighwayExperiment(),
+  ),
+  Experiment(
+    title: 'Street race',
+    description: 'A game: race five AI riders through a wet city at night',
+    icon: Icons.sports_score,
+    builder: (_) => const StreetRaceExperiment(),
   ),
 ];

@@ -1,4 +1,6 @@
 {
   "BikeVertex": { "type": "vertex", "file": "shaders/bike.vert" },
-  "BikeFragment": { "type": "fragment", "file": "shaders/bike.frag" }
+  "BikeFragment": { "type": "fragment", "file": "shaders/bike.frag" },
+  "WorldVertex": { "type": "vertex", "file": "shaders/world.vert" },
+  "WorldFragment": { "type": "fragment", "file": "shaders/world.frag" }
 }

@@ -51,6 +51,32 @@ any moment of a stunt: ride, drift, wheelie, flip or rev. `effects.dart` paints 
 light beam, turn signals, flames, smoke, dust, skid marks and sparks around the
 3D image.
 
+### Street race
+
+Three laps against five AI riders, through a wet city at night. In `race/`:
+
+- `race.dart` has the rules and the AI, and no drawing. The AI brakes for the
+  bends it sees coming, rides round whatever is in its way, saves its nitro for
+  the straights, and is held a little to the pace of the player.
+- `track.dart` is the circuit, and `city.dart` builds all that stands along it.
+- `figures.dart` makes lighter bikes out of the detailed one, the riders and the
+  cars.
+- `scene.dart` has the camera and everything that moves, `picture.dart` the sky
+  and the glow, and `street_race.dart` the controls and the display.
+
+`stage/` draws it, with Flutter GPU or with WebGL 2 on the web. The shaders are
+`shaders/world.*` for the city and `shaders/bike.*` for the bikes.
+
+Drag to steer, hold Brake while steering to drift, and hold Nitro. On a keyboard:
+arrows, down, and space.
+
+### Highway rush
+
+A game with the same bike. `highway/ride.dart` has the rules and no drawing,
+`scene.dart` paints the road and the traffic on the canvas with the camera of
+the 3D bike, and `highway.dart` has the controls. Each row of traffic leaves a
+lane free next to that of the row before, so there is always a way through.
+
 ### On the web
 
 Browsers have no Flutter GPU and no isolates. `renderer_web.dart` draws the bike

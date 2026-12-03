@@ -13,6 +13,7 @@ in vec2 v_uv;
 in vec4 v_camera;  // and how dark the studio is
 in vec4 v_turn;
 in vec4 v_state;
+in vec4 v_paint;  // instead of red, and where a lamp's light is
 
 out vec4 frag_color;
 
@@ -95,6 +96,13 @@ void main() {
     vec3 left = texture(livery, at + vec2(0.0, 0.5)).rgb;
     albedo = v_local.z < 0.0 ? left : right;
     albedo *= albedo;
+    if (v_paint.x >= 0.0) {
+      float red = clamp(albedo.r - max(albedo.g, albedo.b) * 1.1, 0.0, 1.0);
+      albedo = mix(albedo, v_paint.rgb, smoothstep(0.02, 0.25, red));
+    }
+  } else if ((kind == 0 || kind == 10) && v_paint.x >= 0.0 &&
+             albedo.r > 0.3 && max(albedo.g, albedo.b) < 0.1) {
+    albedo = v_paint.rgb;  // Other red things.
   } else if (kind == 2) {  // Tyre tread: swept grooves on the crown.
     float across = abs(v_uv.y);
     float sweep = v_uv.x - across * 34.0;
@@ -180,6 +188,12 @@ void main() {
 
   c *= relief;
   c *= 1.0 - 0.68 * v_camera.w;
+  if (v_paint.w != 0.0) {
+    // The light of a street lamp runs over it from front to back.
+    float gap = mirrored.x * 1.2 - v_paint.w;
+    c += vec3(1.0, 0.78, 0.55) * exp(-gap * gap * 14.0) *
+         smoothstep(0.1, 0.7, mirrored.y) * (f0 * 1.6 + 0.10) * shut;
+  }
   c = mix(c, albedo * 2.6, min(glow, 1.0));
   frag_color = vec4(tone(c), 1.0);
 }

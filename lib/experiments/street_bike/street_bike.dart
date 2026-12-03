@@ -1,17 +1,14 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
 import '../mesh3d.dart' show V3;
-import 'build.dart';
+import 'bike.dart';
 import 'camera.dart';
-import 'detail.dart';
 import 'effects.dart';
-import 'livery.dart';
 import 'renderer.dart';
 import 'stunt.dart';
 import 'transformation.dart';
@@ -51,20 +48,11 @@ class _StreetBikeExperimentState extends State<StreetBikeExperiment>
 
   Future<void> _load() async {
     try {
-      final model = await buildBike();
-      final livery = await paintLivery();
-      final detail = await paintDetail();
-      final renderer = await ModelRenderer.create(
-        model,
-        livery: livery,
-        detail: detail,
-      );
-      livery.dispose();
-      detail.dispose();
+      final bike = await Bike.load();
       if (!mounted) return;
       setState(() {
-        _renderer = renderer;
-        _transformation = Transformation(model.parts);
+        _renderer = bike.renderer;
+        _transformation = bike.transformation;
       });
     } catch (error) {
       if (mounted) setState(() => _error = error);
@@ -242,24 +230,7 @@ class _StreetBikeExperimentState extends State<StreetBikeExperiment>
                 MediaQuery.devicePixelRatioOf(context),
               ),
             )
-          : ColoredBox(
-              color: const Color(0xFFE9EAED),
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Text(
-                    _error == null
-                        ? 'Building the bike…'
-                        : kIsWeb
-                        ? 'This needs a browser with WebGL 2.\n\n$_error'
-                        : 'This needs Flutter GPU. Stop the app and start it '
-                              'again with flutter run.\n\n$_error',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: Color(0xFF55585F)),
-                  ),
-                ),
-              ),
-            ),
+          : BikePlaceholder(error: _error),
     );
   }
 }

@@ -83,6 +83,8 @@ flutter:
     # For the web, which compiles them in the browser.
     - shaders/bike.vert
     - shaders/bike.frag
+    - shaders/world.vert
+    - shaders/world.frag
 
   # To add assets to your application, add an assets section, like this:
   # assets:

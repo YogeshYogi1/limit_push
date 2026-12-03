@@ -1,6 +1,7 @@
 uniform Frame {
   mat4 view_projection;
   vec4 camera;  // and how dark the studio is
+  vec4 paint;   // instead of red, if not negative, and where a lamp's light is
   // For each part: its turn (a quaternion), its place and scale, then how far
   // it is from bike to robot, how much its lamps glow, and how much the
   // upper and the lower reflectors of its headlamp do.
@@ -25,6 +26,7 @@ out vec2 v_uv;
 out vec4 v_camera;
 out vec4 v_turn;
 out vec4 v_state;
+out vec4 v_paint;
 
 void main() {
   int part = int(robot.x + 0.5) * 3;
@@ -44,5 +46,6 @@ void main() {
   v_camera = frame.camera;
   v_turn = turn;
   v_state = state;
+  v_paint = frame.paint;
   gl_Position = frame.view_projection * vec4(p, 1.0);
 }

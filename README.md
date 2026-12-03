@@ -1,5 +1,7 @@
 # limit_push
 
+https://yogeshyogi1.github.io/limit_push/
+
 A lab for pushing Flutter to its limits.
 
 Run it on the iOS simulator (`flutter devices` lists the id):
